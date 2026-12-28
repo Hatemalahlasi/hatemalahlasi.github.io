@@ -1,89 +1,430 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="cyan">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>حاتم الاحلسي | الملف الشخصي</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>حاتم الاحلسي | مهندس شبكات ونظم تقنية</title>
+    <meta name="description" content="الملف الشخصي الرسمي للمهندس حاتم الاحلسي — مهندس شبكات ونظم تقنية ومطور حلول الويب وتطبيقات الإدارة السحابية.">
+    <meta property="og:title" content="حاتم الاحلسي | مهندس شبكات ونظم تقنية">
+    <meta property="og:description" content="أطور حلول الويب وتطبيقات الإدارة السحابية وأنظمة الشبكات. تواصل معي عبر حساباتي الرسمية.">
+    <meta property="og:type" content="profile">
+    <meta name="theme-color" content="#040812">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23040812'/%3E%3Crect x='4' y='4' width='56' height='56' rx='15' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif' font-weight='900' font-size='30'%3E%D8%AD%3C/text%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+
     <style>
-        :root {
-            --bg-page: #070d19;
-            --bg-card: rgba(22, 33, 54, 0.72);
-            --accent-blue: #0ea5e9;
-            --accent-cyan: #38bdf8;
-            --border-color: rgba(255, 255, 255, 0.09);
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
+        /* Animated border beam angle */
+        @property --beam-angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
         }
 
-        * {
+        :root,
+        [data-theme="cyan"] {
+            --bg-base: #040812;
+            --bg-elevated: rgba(11, 18, 34, 0.72);
+            --bg-tile: rgba(15, 25, 46, 0.62);
+            --bg-tile-hover: rgba(21, 35, 62, 0.88);
+            --accent: #38bdf8;
+            --accent-deep: #0284c7;
+            --accent-secondary: #818cf8;
+            --accent-rgb: 56, 189, 248;
+            --accent-deep-rgb: 2, 132, 199;
+            --accent-sec-rgb: 129, 140, 248;
+            --border-subtle: rgba(255, 255, 255, 0.085);
+            --border-strong: rgba(56, 189, 248, 0.38);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #8ea0ba;
+            --online: #10b981;
+            --online-rgb: 16, 185, 129;
+            --shadow-card: 0 32px 80px -20px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+            --node-color: 56, 189, 248;
+            --modal-bg: rgba(4, 8, 18, 0.78);
+            --btn-primary-text: #04111d;
+            --grid-line: rgba(255, 255, 255, 0.025);
+        }
+
+        [data-theme="emerald"] {
+            --bg-base: #030a09;
+            --bg-elevated: rgba(8, 22, 20, 0.74);
+            --bg-tile: rgba(12, 31, 28, 0.62);
+            --bg-tile-hover: rgba(18, 45, 40, 0.88);
+            --accent: #34d399;
+            --accent-deep: #059669;
+            --accent-secondary: #22d3ee;
+            --accent-rgb: 52, 211, 153;
+            --accent-deep-rgb: 5, 150, 105;
+            --accent-sec-rgb: 34, 211, 238;
+            --border-strong: rgba(52, 211, 153, 0.4);
+            --node-color: 52, 211, 153;
+            --btn-primary-text: #03150f;
+            --grid-line: rgba(52, 211, 153, 0.032);
+        }
+
+        [data-theme="gold"] {
+            --bg-base: #090806;
+            --bg-elevated: rgba(22, 18, 14, 0.76);
+            --bg-tile: rgba(31, 25, 19, 0.66);
+            --bg-tile-hover: rgba(44, 36, 26, 0.9);
+            --accent: #f5b942;
+            --accent-deep: #d97706;
+            --accent-secondary: #fb7185;
+            --accent-rgb: 245, 185, 66;
+            --accent-deep-rgb: 217, 119, 6;
+            --accent-sec-rgb: 251, 113, 133;
+            --border-strong: rgba(245, 185, 66, 0.42);
+            --text-muted: #aba08e;
+            --node-color: 245, 185, 66;
+            --btn-primary-text: #1c1304;
+            --grid-line: rgba(245, 185, 66, 0.028);
+        }
+
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--bg-page);
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.16), transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.12), transparent 45%),
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-            color: var(--text-light);
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            padding: 20px 16px;
-        }
-
-        .profile-container {
-            width: 100%;
-            max-width: 440px;
-            background: var(--bg-card);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid var(--border-color);
-            border-radius: 28px;
-            padding: 36px 24px 28px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            justify-content: center;
+            padding: clamp(16px, 4vw, 40px) 14px;
+            overflow-x: hidden;
             position: relative;
-            overflow: hidden;
-            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: background-color 0.55s ease;
         }
 
-        .profile-container::before {
+        /* Ambient architectural backdrop */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .backdrop::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 20%;
-            right: 20%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            inset: 0;
+            background-image:
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 38px 38px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 35%, transparent 100%);
         }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: translateY(0); }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(88px);
+            opacity: 0.42;
+            will-change: transform;
+            transition: background 0.6s ease;
         }
 
-        .avatar-wrapper {
+        .orb-1 {
+            width: 460px;
+            height: 460px;
+            top: -160px;
+            right: -120px;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.52), transparent 68%);
+            animation: floatOrbA 18s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -140px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(var(--accent-sec-rgb), 0.36), transparent 70%);
+            animation: floatOrbB 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrbA {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(-55px, 60px) scale(1.12); }
+        }
+
+        @keyframes floatOrbB {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(50px, -45px) scale(1.08); }
+        }
+
+        /* Live Network Topology Canvas */
+        #networkCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.78;
+        }
+
+        /* Subtle grain texture for tactile depth */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.028;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Main Card Perspective Wrapper */
+        .stage {
             position: relative;
+            z-index: 3;
+            width: 100%;
+            max-width: 472px;
+            perspective: 1400px;
+        }
+
+        /* Outer rotating conic border beam */
+        .card-shell {
+            position: relative;
+            border-radius: 30px;
+            padding: 1.5px;
+            background: conic-gradient(
+                from var(--beam-angle),
+                rgba(255, 255, 255, 0.06) 0deg,
+                rgba(255, 255, 255, 0.06) 240deg,
+                rgba(var(--accent-rgb), 0.72) 295deg,
+                rgba(var(--accent-sec-rgb), 0.55) 325deg,
+                rgba(255, 255, 255, 0.06) 360deg
+            );
+            animation: spinBeam 7.5s linear infinite;
+            box-shadow: var(--shadow-card);
+            transform-style: preserve-3d;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            will-change: transform;
+        }
+
+        @keyframes spinBeam {
+            to { --beam-angle: 360deg; }
+        }
+
+        .card-shell:hover {
+            box-shadow:
+                0 38px 90px -18px rgba(0, 0, 0, 0.9),
+                0 0 42px -12px rgba(var(--accent-rgb), 0.22);
+        }
+
+        .profile-card {
+            position: relative;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(26px) saturate(150%);
+            -webkit-backdrop-filter: blur(26px) saturate(150%);
+            border-radius: 28.5px;
+            padding: 20px 22px 24px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Cursor spotlight glare inside card */
+        .card-spotlight {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                360px circle at var(--mx, 50%) var(--my, 20%),
+                rgba(var(--accent-rgb), 0.13),
+                transparent 62%
+            );
+        }
+
+        .card-shell:hover .card-spotlight {
+            opacity: 1;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Top utility bar */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: rgba(var(--online-rgb), 0.1);
+            border: 1px solid rgba(var(--online-rgb), 0.26);
+            font-size: 11px;
+            font-weight: 700;
+            color: #d1fae5;
+            white-space: nowrap;
+        }
+
+        .pulse-dot {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--online);
+            box-shadow: 0 0 10px rgba(var(--online-rgb), 0.9);
+            flex-shrink: 0;
+        }
+
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1.5px solid var(--online);
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes ping {
+            0% { transform: scale(0.75); opacity: 0.9; }
+            80%, 100% { transform: scale(2.1); opacity: 0; }
+        }
+
+        .live-divider {
+            opacity: 0.4;
+        }
+
+        .live-clock {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            color: #a7f3d0;
+            direction: ltr;
+        }
+
+        /* Theme switcher dots */
+        .theme-switcher {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .theme-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            position: relative;
+        }
+
+        .theme-dot[data-set-theme="cyan"] { background: #38bdf8; }
+        .theme-dot[data-set-theme="emerald"] { background: #34d399; }
+        .theme-dot[data-set-theme="gold"] { background: #f5b942; }
+
+        .theme-dot:hover {
+            transform: scale(1.18);
+        }
+
+        .theme-dot.active {
+            border-color: #ffffff;
+            transform: scale(1.15);
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .theme-dot[data-set-theme="cyan"].active { color: rgba(56, 189, 248, 0.85); }
+        .theme-dot[data-set-theme="emerald"].active { color: rgba(52, 211, 153, 0.85); }
+        .theme-dot[data-set-theme="gold"].active { color: rgba(245, 185, 66, 0.85); }
+
+        /* Hero identity */
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-stage {
+            position: relative;
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Rotating SVG precision ring */
+        .avatar-radar {
+            position: absolute;
+            inset: -4px;
+            width: calc(100% + 8px);
+            height: calc(100% + 8px);
+            animation: slowSpin 18s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes slowSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: 12px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.45), transparent 72%);
+            filter: blur(18px);
+            z-index: 0;
+            animation: breathe 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            from { opacity: 0.5; transform: scale(0.92); }
+            to { opacity: 0.92; transform: scale(1.1); }
+        }
+
+        .avatar-ring {
+            position: relative;
+            z-index: 1;
             width: 112px;
             height: 112px;
-            margin: 0 auto 18px;
             border-radius: 50%;
-            padding: 4px;
-            background: linear-gradient(135deg, var(--accent-cyan), #3b82f6, #0f172a);
-            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+            padding: 3.5px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary), var(--accent-deep));
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(var(--accent-rgb), 0.25);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .avatar-ring:hover {
+            transform: scale(1.05);
         }
 
         .avatar-img {
@@ -92,337 +433,1706 @@
             object-fit: cover;
             border-radius: 50%;
             display: block;
-            border: 3px solid #0f172a;
-            background-color: #1e293b;
+            border: 3px solid var(--bg-base);
+            background: #101b30;
         }
 
-        .status-dot {
+        .verified-corner {
             position: absolute;
-            bottom: 6px;
-            right: 6px;
-            width: 16px;
-            height: 16px;
-            background-color: #10b981;
-            border: 3px solid #0f172a;
+            bottom: 12px;
+            left: 12px;
+            z-index: 2;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+            background: var(--bg-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 18px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+            border: 1.5px solid rgba(var(--accent-rgb), 0.35);
         }
 
-        .name-row {
+        .name-heading {
+            font-size: clamp(25px, 6.2vw, 30px);
+            font-weight: 900;
+            letter-spacing: -0.4px;
+            line-height: 1.25;
+            background: linear-gradient(110deg, #ffffff 18%, var(--accent) 52%, #ffffff 82%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: nameShimmer 6s linear infinite;
+            margin-bottom: 8px;
+        }
+
+        @keyframes nameShimmer {
+            to { background-position: 220% center; }
+        }
+
+        .role-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(var(--accent-rgb), 0.1);
+            border: 1px solid rgba(var(--accent-rgb), 0.28);
+            color: var(--accent);
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 13px;
+            min-height: 31px;
+        }
+
+        .role-chip .prompt-sym {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            opacity: 0.85;
+            direction: ltr;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 13px;
+            background: var(--accent);
+            margin-right: 2px;
+            vertical-align: middle;
+            animation: blink 0.9s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .bio {
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: var(--text-secondary);
+            max-width: 390px;
+            margin: 0 auto 14px;
+            font-weight: 500;
+        }
+
+        /* Live signal bar (aesthetic subtle telemetry) */
+        .signal-strip {
             display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 8px 14px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 18px;
+        }
+
+        .signal-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .signal-item i {
+            color: var(--accent);
+            font-size: 11px;
+        }
+
+        .signal-sep {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .waveform {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 11px;
+        }
+
+        .waveform span {
+            width: 2px;
+            background: var(--online);
+            border-radius: 2px;
+            animation: wave 1.15s ease-in-out infinite;
+        }
+
+        .waveform span:nth-child(1) { height: 4px; animation-delay: 0s; }
+        .waveform span:nth-child(2) { height: 9px; animation-delay: 0.18s; }
+        .waveform span:nth-child(3) { height: 6px; animation-delay: 0.35s; }
+        .waveform span:nth-child(4) { height: 11px; animation-delay: 0.52s; }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* Quick Action Bento Row */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-bottom: 20px;
+        }
+
+        .action-tile {
+            display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            margin-bottom: 6px;
-        }
-
-        h1 {
-            font-size: 23px;
-            font-weight: 800;
-            color: var(--text-light);
-            letter-spacing: -0.3px;
-        }
-
-        .verified-badge {
-            color: var(--accent-cyan);
-            font-size: 17px;
-        }
-
-        .role-tag {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent-cyan);
-            background: rgba(14, 165, 233, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            padding: 4px 14px;
-            border-radius: 20px;
-            margin-bottom: 14px;
-        }
-
-        .bio-text {
-            font-size: 13.5px;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            line-height: 1.65;
-            padding: 0 6px;
-        }
-
-        .social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-        }
-
-        .social-btn {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 13px 16px;
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid var(--border-color);
+            padding: 12px 6px;
             border-radius: 16px;
-            color: var(--text-light);
-            text-decoration: none;
-            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: var(--bg-tile);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
             position: relative;
             overflow: hidden;
-            cursor: pointer;
+            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        border-color 0.25s ease,
+                        background 0.25s ease,
+                        box-shadow 0.25s ease;
         }
 
-        .social-btn:hover, .social-btn:active {
-            transform: translateY(-2px);
-            background: rgba(30, 41, 59, 0.9);
-            border-color: var(--btn-color, var(--accent-blue));
-            box-shadow: 0 8px 20px -6px var(--btn-glow, rgba(14, 165, 233, 0.35));
-        }
-
-        .social-btn .right-side {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-        }
-
-        .icon-box {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
+        .action-tile i {
+            font-size: 16px;
+            color: var(--accent);
             transition: transform 0.25s ease;
         }
 
-        .social-btn:hover .icon-box {
-            transform: scale(1.08);
+        .action-tile:hover {
+            transform: translateY(-3px);
+            background: var(--bg-tile-hover);
+            border-color: var(--border-strong);
+            box-shadow: 0 10px 24px -10px rgba(var(--accent-rgb), 0.45);
         }
 
-        .link-info {
-            text-align: right;
+        .action-tile:hover i {
+            transform: scale(1.14);
+        }
+
+        .action-tile:active {
+            transform: scale(0.96);
+        }
+
+        .action-tile.primary-action {
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            color: var(--btn-primary-text);
+            border-color: transparent;
+            box-shadow: 0 10px 24px -10px rgba(var(--accent-rgb), 0.65);
+        }
+
+        .action-tile.primary-action i {
+            color: var(--btn-primary-text);
+        }
+
+        .action-tile.primary-action:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 14px 28px -10px rgba(var(--accent-rgb), 0.78);
+        }
+
+        /* Section Label */
+        .section-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 0 2px;
+        }
+
+        .section-label span {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-label span i {
+            color: var(--accent);
+            font-size: 11px;
+        }
+
+        .section-label .count-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            direction: ltr;
+        }
+
+        /* Social Links */
+        .social-list {
             display: flex;
             flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
         }
 
-        .link-title {
-            font-weight: 700;
+        .social-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 12px;
+            border-radius: 18px;
+            background: var(--bg-tile);
+            border: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.28s ease,
+                        background 0.28s ease,
+                        box-shadow 0.28s ease;
+        }
+
+        /* Gloss sweep on hover */
+        .social-row::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -110%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+            transform: skewX(-20deg);
+            transition: right 0.65s ease;
+            pointer-events: none;
+        }
+
+        .social-row:hover::before {
+            right: 145%;
+        }
+
+        .social-row:hover {
+            transform: translateY(-2.5px) scale(1.008);
+            background: var(--bg-tile-hover);
+            border-color: var(--brand-color, var(--accent));
+            box-shadow: 0 14px 30px -14px var(--brand-glow, rgba(var(--accent-rgb), 0.55));
+        }
+
+        .social-main-link {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .platform-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: var(--brand-bg, rgba(255, 255, 255, 0.06));
+            color: var(--brand-color, #fff);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+        }
+
+        .social-row:hover .platform-icon {
+            transform: scale(1.08) rotate(-3deg);
+            box-shadow: 0 6px 18px -6px var(--brand-glow);
+        }
+
+        .platform-meta {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .platform-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .platform-title {
             font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-primary);
             line-height: 1.3;
         }
 
-        .link-handle {
+        .platform-badge {
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--brand-bg);
+            color: var(--brand-color);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .platform-handle {
+            font-family: 'IBM Plex Mono', 'Cairo', monospace;
             font-size: 11.5px;
             color: var(--text-muted);
             direction: ltr;
             text-align: right;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .arrow-icon {
-            font-size: 12px;
+        .social-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .mini-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.04);
             color: var(--text-muted);
-            transition: transform 0.25s ease, color 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .social-btn:hover .arrow-icon {
+        .mini-icon-btn:hover {
+            background: rgba(var(--accent-rgb), 0.14);
+            border-color: rgba(var(--accent-rgb), 0.35);
+            color: #fff;
+            transform: scale(1.06);
+        }
+
+        .mini-icon-btn.copied {
+            background: rgba(var(--online-rgb), 0.2);
+            border-color: rgba(var(--online-rgb), 0.5);
+            color: #6ee7b7;
+        }
+
+        .go-arrow {
+            width: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            transition: transform 0.24s ease, color 0.24s ease;
+        }
+
+        .social-row:hover .go-arrow {
             transform: translateX(-4px);
-            color: var(--text-light);
+            color: var(--brand-color, #fff);
         }
 
-        .btn-telegram { --btn-color: #229ED9; --btn-glow: rgba(34, 158, 217, 0.35); }
-        .btn-telegram .icon-box { color: #229ED9; background: rgba(34, 158, 217, 0.12); }
+        /* Platform Brand Tokens */
+        .brand-telegram {
+            --brand-color: #29b6f6;
+            --brand-bg: rgba(41, 182, 246, 0.14);
+            --brand-glow: rgba(41, 182, 246, 0.55);
+        }
 
-        .btn-instagram { --btn-color: #E4405F; --btn-glow: rgba(228, 64, 95, 0.35); }
-        .btn-instagram .icon-box { color: #E4405F; background: rgba(228, 64, 95, 0.12); }
+        .brand-instagram {
+            --brand-color: #f43f5e;
+            --brand-bg: linear-gradient(135deg, rgba(225, 48, 108, 0.22), rgba(247, 119, 55, 0.16));
+            --brand-glow: rgba(244, 63, 94, 0.55);
+        }
 
-        .btn-facebook { --btn-color: #1877F2; --btn-glow: rgba(24, 119, 242, 0.35); }
-        .btn-facebook .icon-box { color: #1877F2; background: rgba(24, 119, 242, 0.12); }
+        .brand-facebook {
+            --brand-color: #3b82f6;
+            --brand-bg: rgba(59, 130, 246, 0.15);
+            --brand-glow: rgba(59, 130, 246, 0.55);
+        }
 
-        .btn-tiktok { --btn-color: #00f2fe; --btn-glow: rgba(0, 242, 254, 0.3); }
-        .btn-tiktok .icon-box { color: #ffffff; background: rgba(255, 255, 255, 0.1); text-shadow: -1.5px 0 #00f2fe, 1.5px 0 #ff0050; }
+        .brand-tiktok {
+            --brand-color: #00f2fe;
+            --brand-bg: rgba(255, 255, 255, 0.08);
+            --brand-glow: rgba(0, 242, 254, 0.45);
+        }
+        .brand-tiktok .platform-icon i {
+            color: #fff;
+            text-shadow: -2px 0 #00f2fe, 2px 0 #ff0050;
+        }
 
-        .btn-snapchat { --btn-color: #FFFC00; --btn-glow: rgba(255, 252, 0, 0.25); }
-        .btn-snapchat .icon-box { color: #FFFC00; background: rgba(255, 252, 0, 0.12); }
+        .brand-snapchat {
+            --brand-color: #fef08a;
+            --brand-bg: rgba(255, 252, 0, 0.14);
+            --brand-glow: rgba(255, 252, 0, 0.4);
+        }
 
-        .share-btn {
-            margin-top: 20px;
+        /* Expandable Expertise Bento Section */
+        .expertise-card {
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.028);
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .expertise-toggle {
             width: 100%;
-            padding: 12px;
-            border-radius: 14px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(2, 132, 199, 0.08));
-            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
             font-family: 'Cairo', sans-serif;
+            font-size: 13px;
             font-weight: 700;
-            font-size: 13.5px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .expertise-toggle:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .expertise-toggle-right {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .expertise-toggle-right i {
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .chevron-toggle {
+            font-size: 11px;
+            color: var(--text-muted);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .expertise-card.open .chevron-toggle {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        .expertise-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .expertise-card.open .expertise-body {
+            grid-template-rows: 1fr;
+        }
+
+        .expertise-body-inner {
+            overflow: hidden;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 0 12px 13px;
+        }
+
+        .skill-box {
+            padding: 11px 8px;
+            border-radius: 13px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(var(--accent-rgb), 0.38);
+        }
+
+        .skill-box i {
+            font-size: 17px;
+            color: var(--accent);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .skill-box strong {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .skill-box span {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .footer-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--accent);
+            opacity: 0.88;
+            direction: ltr;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Staggered Entrance */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation-delay: var(--d, 0ms);
+        }
+
+        @keyframes revealUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* QR Digital Pass Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: var(--modal-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .pass-modal {
+            width: 100%;
+            max-width: 348px;
+            background: linear-gradient(165deg, rgba(16, 26, 48, 0.96), rgba(6, 11, 22, 0.98));
+            border: 1px solid rgba(var(--accent-rgb), 0.35);
+            border-radius: 26px;
+            padding: 22px 20px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 40px -12px rgba(var(--accent-rgb), 0.35);
+            transform: scale(0.9) translateY(16px);
+            transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.open .pass-modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
             transition: all 0.2s ease;
         }
 
-        .share-btn:hover {
-            background: rgba(14, 165, 233, 0.25);
-            color: #ffffff;
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            transform: rotate(90deg);
         }
 
-        .footer-note {
-            margin-top: 20px;
+        .pass-badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(var(--accent-rgb), 0.1);
+            border: 1px solid rgba(var(--accent-rgb), 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .pass-name {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 2px;
+        }
+
+        .pass-role {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .qr-frame {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            margin-bottom: 14px;
+            min-width: 218px;
+            min-height: 218px;
+        }
+
+        #qrCanvas {
+            display: block;
+            width: 190px;
+            height: 190px;
+        }
+
+        .qr-fallback {
+            font-size: 12px;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 16px;
+            max-width: 190px;
+            line-height: 1.6;
+        }
+
+        .pass-hint {
             font-size: 11.5px;
             color: var(--text-muted);
-            opacity: 0.8;
+            margin-bottom: 16px;
+        }
+
+        .pass-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+        }
+
+        .modal-btn {
+            padding: 11px 12px;
+            border-radius: 13px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .modal-btn.solid {
+            background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+            color: var(--btn-primary-text);
+            border-color: transparent;
+        }
+
+        .modal-btn.solid:hover {
+            filter: brightness(1.08);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: max(20px, env(safe-area-inset-bottom));
+            left: 50%;
+            transform: translateX(-50%) translateY(24px) scale(0.94);
+            z-index: 100;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(11, 18, 34, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(var(--accent-rgb), 0.45);
+            color: #f8fafc;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .toast i {
+            color: var(--online);
+        }
+
+        /* Responsive Tuning */
+        @media (max-width: 400px) {
+            .profile-card {
+                padding: 18px 15px 20px;
+            }
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+            .skill-box {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-align: right;
+                padding: 10px 12px;
+            }
+            .skill-box i {
+                margin-bottom: 0;
+                font-size: 19px;
+            }
+            .live-clock {
+                display: none;
+            }
+            .live-divider {
+                display: none;
+            }
+        }
+
+        /* Accessibility: Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .card-shell { transform: none !important; }
+        }
+
+        /* Focus visible */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
 
-    <div class="profile-container">
-        <div class="avatar-wrapper">
-            <img src="avatar.jpg" alt="حاتم الاحلسي" class="avatar-img" onerror="this.src='https://ui-avatars.com/api/?name=حاتم+الاحلسي&background=0284c7&color=fff&size=200&font-size=0.38'">
-            <span class="status-dot" title="متاح للتواصل"></span>
+    <!-- Ambient Layered Backdrop -->
+    <div class="backdrop" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+    <canvas id="networkCanvas" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Main 3D Tilt Stage -->
+    <main class="stage">
+        <div class="card-shell" id="tiltCard">
+            <section class="profile-card" aria-label="بطاقة تعريف حاتم الاحلسي">
+                <div class="card-spotlight" id="spotlight"></div>
+
+                <div class="card-inner">
+                    <!-- Top Bar: Live Status + Local Clock + Theme Switcher -->
+                    <header class="top-bar reveal" style="--d: 40ms;">
+                        <div class="live-pill" title="متاح للتواصل في أي وقت">
+                            <span class="pulse-dot"></span>
+                            <span>متاح للتواصل</span>
+                            <span class="live-divider">|</span>
+                            <span class="live-clock" id="liveClock">--:--</span>
+                        </div>
+
+                        <div class="theme-switcher" role="group" aria-label="تغيير لون التصميم">
+                            <button class="theme-dot active" data-set-theme="cyan" title="سيان نيون" aria-label="ثيم سيان نيون"></button>
+                            <button class="theme-dot" data-set-theme="emerald" title="زمردي تقني" aria-label="ثيم زمردي تقني"></button>
+                            <button class="theme-dot" data-set-theme="gold" title="ذهبي ملكي" aria-label="ثيم ذهبي ملكي"></button>
+                        </div>
+                    </header>
+
+                    <!-- Hero Profile Identity -->
+                    <div class="hero">
+                        <div class="avatar-stage reveal" style="--d: 90ms;">
+                            <div class="avatar-glow"></div>
+                            <svg class="avatar-radar" viewBox="0 0 140 140" aria-hidden="true">
+                                <circle cx="70" cy="70" r="65" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <circle cx="70" cy="70" r="65" fill="none" stroke="var(--accent)" stroke-width="1.6"
+                                        stroke-dasharray="36 22 8 68" stroke-linecap="round" opacity="0.85"/>
+                            </svg>
+                            <div class="avatar-ring" id="avatarBtn" role="button" tabindex="0" title="عرض البطاقة الرقمية QR" aria-label="عرض كود QR">
+                                <img src="avatar.jpg" alt="حاتم الاحلسي" class="avatar-img"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=حاتم+الاحلسي&background=0284c7&color=fff&size=240&font-size=0.36&bold=true'">
+                            </div>
+                            <span class="verified-corner" title="حساب رسمي موثّق">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+                        </div>
+
+                        <h1 class="name-heading reveal" style="--d: 140ms;">حاتم الاحلسي</h1>
+
+                        <div class="role-chip reveal" style="--d: 190ms;">
+                            <span class="prompt-sym">&gt;_</span>
+                            <span id="typedRole">مهندس شبكات ونظم تقنية</span><span class="typing-cursor" aria-hidden="true"></span>
+                        </div>
+
+                        <p class="bio reveal" style="--d: 240ms;">
+                            أطور حلول الويب وتطبيقات الإدارة السحابية وأنظمة الشبكات. يسعدني تواصلك معي عبر حساباتي الرسمية أدناه.
+                        </p>
+
+                        <!-- Subtle Network Telemetry Strip -->
+                        <div class="signal-strip reveal" style="--d: 280ms;" aria-hidden="true">
+                            <span class="signal-item">
+                                <span class="waveform"><span></span><span></span><span></span><span></span></span>
+                                الشبكة نشطة
+                            </span>
+                            <span class="signal-sep"></span>
+                            <span class="signal-item">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                حسابات رسمية
+                            </span>
+                            <span class="signal-sep"></span>
+                            <span class="signal-item">
+                                <i class="fa-solid fa-bolt"></i>
+                                تواصل مباشر
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Bento Row -->
+                    <div class="quick-actions reveal" style="--d: 320ms;">
+                        <button class="action-tile primary-action" id="saveVcardBtn" type="button">
+                            <i class="fa-solid fa-address-card"></i>
+                            <span>حفظ البطاقة</span>
+                        </button>
+                        <button class="action-tile" id="openQrBtn" type="button">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>كود QR</span>
+                        </button>
+                        <button class="action-tile" id="shareBtn" type="button">
+                            <i class="fa-solid fa-share-nodes"></i>
+                            <span>مشاركة</span>
+                        </button>
+                    </div>
+
+                    <!-- Social Links Header -->
+                    <div class="section-label reveal" style="--d: 360ms;">
+                        <span><i class="fa-solid fa-satellite-dish"></i> الحسابات الرسمية</span>
+                        <span class="count-tag">05 LINKS</span>
+                    </div>
+
+                    <!-- Social Links List -->
+                    <nav class="social-list" aria-label="روابط التواصل الاجتماعي">
+                        <!-- تليجرام -->
+                        <div class="social-row brand-telegram reveal" style="--d: 400ms;">
+                            <a href="https://t.me/hatemalahlasi"
+                               data-app="tg://resolve?domain=hatemalahlasi"
+                               data-web="https://t.me/hatemalahlasi"
+                               onclick="return openSmartApp(event, this)"
+                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                                <div class="platform-icon"><i class="fa-brands fa-telegram"></i></div>
+                                <div class="platform-meta">
+                                    <div class="platform-title-row">
+                                        <span class="platform-title">تليجرام</span>
+                                        <span class="platform-badge">الأسرع</span>
+                                    </div>
+                                    <span class="platform-handle">@hatemalahlasi</span>
+                                </div>
+                            </a>
+                            <div class="social-actions">
+                                <button class="mini-icon-btn" type="button" data-copy="@hatemalahlasi" title="نسخ المعرّف" aria-label="نسخ معرف تليجرام">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- انستقرام -->
+                        <div class="social-row brand-instagram reveal" style="--d: 450ms;">
+                            <a href="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
+                               data-app="instagram://user?username=hatem.ym"
+                               data-web="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
+                               onclick="return openSmartApp(event, this)"
+                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                                <div class="platform-icon"><i class="fa-brands fa-instagram"></i></div>
+                                <div class="platform-meta">
+                                    <div class="platform-title-row">
+                                        <span class="platform-title">انستقرام</span>
+                                    </div>
+                                    <span class="platform-handle">@hatem.ym</span>
+                                </div>
+                            </a>
+                            <div class="social-actions">
+                                <button class="mini-icon-btn" type="button" data-copy="@hatem.ym" title="نسخ المعرّف" aria-label="نسخ معرف انستقرام">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- فيسبوك -->
+                        <div class="social-row brand-facebook reveal" style="--d: 500ms;">
+                            <a href="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
+                               data-web="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
+                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                                <div class="platform-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                                <div class="platform-meta">
+                                    <div class="platform-title-row">
+                                        <span class="platform-title">فيسبوك</span>
+                                    </div>
+                                    <span class="platform-handle">حاتم الاحلسي</span>
+                                </div>
+                            </a>
+                            <div class="social-actions">
+                                <button class="mini-icon-btn" type="button" data-copy="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr" title="نسخ الرابط" aria-label="نسخ رابط فيسبوك">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- تيك توك -->
+                        <div class="social-row brand-tiktok reveal" style="--d: 550ms;">
+                            <a href="https://www.tiktok.com/@hatem.ym"
+                               data-web="https://www.tiktok.com/@hatem.ym"
+                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                                <div class="platform-icon"><i class="fa-brands fa-tiktok"></i></div>
+                                <div class="platform-meta">
+                                    <div class="platform-title-row">
+                                        <span class="platform-title">تيك توك</span>
+                                    </div>
+                                    <span class="platform-handle">@hatem.ym</span>
+                                </div>
+                            </a>
+                            <div class="social-actions">
+                                <button class="mini-icon-btn" type="button" data-copy="@hatem.ym" title="نسخ المعرّف" aria-label="نسخ معرف تيك توك">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- سناب شات -->
+                        <div class="social-row brand-snapchat reveal" style="--d: 600ms;">
+                            <a href="https://snapchat.com/t/EagwKRp9"
+                               data-web="https://snapchat.com/t/EagwKRp9"
+                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                                <div class="platform-icon"><i class="fa-brands fa-snapchat"></i></div>
+                                <div class="platform-meta">
+                                    <div class="platform-title-row">
+                                        <span class="platform-title">سناب شات</span>
+                                    </div>
+                                    <span class="platform-handle">إضافة سريعة</span>
+                                </div>
+                            </a>
+                            <div class="social-actions">
+                                <button class="mini-icon-btn" type="button" data-copy="https://snapchat.com/t/EagwKRp9" title="نسخ الرابط" aria-label="نسخ رابط سناب شات">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <!-- Expandable Specializations Bento Accordion -->
+                    <div class="expertise-card open reveal" id="expertiseCard" style="--d: 650ms;">
+                        <button class="expertise-toggle" id="expertiseToggle" type="button" aria-expanded="true" aria-controls="expertiseBody">
+                            <span class="expertise-toggle-right">
+                                <i class="fa-solid fa-microchip"></i>
+                                <span>مجالات العمل والتخصص</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down chevron-toggle"></i>
+                        </button>
+                        <div class="expertise-body" id="expertiseBody">
+                            <div class="expertise-body-inner">
+                                <div class="expertise-grid">
+                                    <div class="skill-box">
+                                        <i class="fa-solid fa-network-wired"></i>
+                                        <div>
+                                            <strong>الشبكات</strong>
+                                            <span>تصميم وإدارة الأنظمة</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-box">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <div>
+                                            <strong>السحابة</strong>
+                                            <span>تطبيقات الإدارة السحابية</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-box">
+                                        <i class="fa-solid fa-code"></i>
+                                        <div>
+                                            <strong>الويب</strong>
+                                            <span>تطوير حلول عصرية</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <footer class="card-footer reveal" style="--d: 700ms;">
+                        <span>© 2026 حاتم الاحلسي</span>
+                        <span class="footer-tag"><i class="fa-solid fa-circle" style="font-size:6px; color:var(--online);"></i> HATEM.ID</span>
+                    </footer>
+                </div>
+            </section>
         </div>
-        
-        <div class="name-row">
-            <h1>حاتم الاحلسي</h1>
-            <i class="fa-solid fa-circle-check verified-badge" title="حساب رسمي"></i>
-        </div>
-        <div class="role-tag">مهندس شبكات ونظم تقنية</div>
+    </main>
 
-        <p class="bio-text">أطور حلول الويب وتطبيقات الإدارة السحابية وأنظمة الشبكات. يسعدني تواصلك معي عبر حساباتي الرسمية أدناه.</p>
-
-        <div class="social-links">
-            <!-- تليجرام -->
-            <a href="https://t.me/hatemalahlasi"
-               data-app="tg://resolve?domain=hatemalahlasi"
-               data-web="https://t.me/hatemalahlasi"
-               onclick="return openSmartApp(event, this)"
-               target="_blank" rel="noopener noreferrer" class="social-btn btn-telegram">
-                <div class="right-side">
-                    <div class="icon-box"><i class="fa-brands fa-telegram"></i></div>
-                    <div class="link-info">
-                        <span class="link-title">تليجرام</span>
-                        <span class="link-handle">@hatemalahlasi</span>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-left arrow-icon"></i>
-            </a>
-
-            <!-- انستقرام -->
-            <a href="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
-               data-app="instagram://user?username=hatem.ym"
-               data-web="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
-               onclick="return openSmartApp(event, this)"
-               target="_blank" rel="noopener noreferrer" class="social-btn btn-instagram">
-                <div class="right-side">
-                    <div class="icon-box"><i class="fa-brands fa-instagram"></i></div>
-                    <div class="link-info">
-                        <span class="link-title">انستقرام</span>
-                        <span class="link-handle">@hatem.ym</span>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-left arrow-icon"></i>
-            </a>
-
-            <!-- فيسبوك -->
-            <a href="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
-               data-web="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
-               target="_blank" rel="noopener noreferrer" class="social-btn btn-facebook">
-                <div class="right-side">
-                    <div class="icon-box"><i class="fa-brands fa-facebook-f"></i></div>
-                    <div class="link-info">
-                        <span class="link-title">فيسبوك</span>
-                        <span class="link-handle">حاتم الاحلسي</span>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-left arrow-icon"></i>
-            </a>
-
-            <!-- تيك توك -->
-            <a href="https://www.tiktok.com/@hatem.ym"
-               data-web="https://www.tiktok.com/@hatem.ym"
-               target="_blank" rel="noopener noreferrer" class="social-btn btn-tiktok">
-                <div class="right-side">
-                    <div class="icon-box"><i class="fa-brands fa-tiktok"></i></div>
-                    <div class="link-info">
-                        <span class="link-title">تيك توك</span>
-                        <span class="link-handle">@hatem.ym</span>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-left arrow-icon"></i>
-            </a>
-
-            <!-- سناب شات -->
-            <a href="https://snapchat.com/t/EagwKRp9"
-               data-web="https://snapchat.com/t/EagwKRp9"
-               target="_blank" rel="noopener noreferrer" class="social-btn btn-snapchat">
-                <div class="right-side">
-                    <div class="icon-box"><i class="fa-brands fa-snapchat"></i></div>
-                    <div class="link-info">
-                        <span class="link-title">سناب شات</span>
-                        <span class="link-handle">إضافة سريعة</span>
-                    </div>
-                </div>
-                <i class="fa-solid fa-chevron-left arrow-icon"></i>
-            </a>
-        </div>
-
-        <button class="share-btn" onclick="shareProfile()" id="shareBtn">
-            <i class="fa-solid fa-share-nodes"></i>
-            <span>مشاركة رابط الصفحة</span>
-        </button>
-
-        <div class="footer-note">
-            جميع الحقوق محفوظة © 2026 حاتم الاحلسي
+    <!-- QR Digital Pass Modal -->
+    <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" aria-hidden="true">
+        <div class="pass-modal">
+            <button class="modal-close" id="closeQrBtn" type="button" aria-label="إغلاق">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="pass-badge-top">
+                <i class="fa-solid fa-wifi"></i>
+                بطاقة تعريف رقمية
+            </div>
+            <h2 class="pass-name" id="qrTitle">حاتم الاحلسي</h2>
+            <p class="pass-role">مهندس شبكات ونظم تقنية</p>
+            <div class="qr-frame" id="qrFrame">
+                <canvas id="qrCanvas" width="380" height="380"></canvas>
+            </div>
+            <p class="pass-hint">وجّه كاميرا هاتفك لمسح الكود وفتح الصفحة فوراً</p>
+            <div class="pass-actions">
+                <button class="modal-btn solid" id="downloadQrBtn" type="button">
+                    <i class="fa-solid fa-download"></i>
+                    حفظ الكود
+                </button>
+                <button class="modal-btn" id="copyUrlBtn" type="button">
+                    <i class="fa-regular fa-copy"></i>
+                    نسخ الرابط
+                </button>
+            </div>
         </div>
     </div>
 
+    <!-- Floating Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastText">تم النسخ بنجاح</span>
+    </div>
+
     <script>
-        function isMobileDevice() {
-            return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-        }
+        (function () {
+            'use strict';
 
-        function openSmartApp(event, element) {
-            const appUrl = element.getAttribute('data-app');
-            const webUrl = element.getAttribute('data-web') || element.href;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-            if (!isMobileDevice() || !appUrl) {
-                return true;
+            function vibrate(ms = 12) {
+                try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
             }
 
-            event.preventDefault();
-            const start = Date.now();
-            window.location.href = appUrl;
+            /* ── Toast Helper ── */
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            let toastTimer = null;
 
-            setTimeout(() => {
-                if (Date.now() - start < 1800 && !document.hidden) {
-                    window.open(webUrl, '_blank', 'noopener,noreferrer');
+            function showToast(message) {
+                toastText.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+            }
+
+            /* ── Copy Utility with Fallback ── */
+            async function copyText(text) {
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    }
+                } catch (_) {}
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.cssText = 'position:fixed;top:-9999px;opacity:0;';
+                document.body.appendChild(ta);
+                ta.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (_) {}
+                ta.remove();
+                return ok;
+            }
+
+            /* ── Live Clock (Yemen Time - Asia/Aden) ── */
+            const clockEl = document.getElementById('liveClock');
+            function updateClock() {
+                try {
+                    const fmt = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'Asia/Aden',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true
+                    });
+                    clockEl.textContent = fmt.format(new Date());
+                } catch (_) {
+                    const now = new Date();
+                    clockEl.textContent = now.toTimeString().slice(0, 5);
                 }
-            }, 1100);
+            }
+            updateClock();
+            setInterval(updateClock, 20000);
 
-            return false;
-        }
+            /* ── Theme Switcher with Persistence ── */
+            const themeDots = document.querySelectorAll('.theme-dot');
+            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+            const themeBgMap = { cyan: '#040812', emerald: '#030a09', gold: '#090806' };
 
-        function shareProfile() {
-            const shareData = {
-                title: 'حاتم الاحلسي | الملف الشخصي',
-                text: 'تواصل مع حاتم الاحلسي عبر الحسابات الرسمية:',
-                url: window.location.href
+            function applyTheme(theme) {
+                if (!themeBgMap[theme]) theme = 'cyan';
+                document.documentElement.setAttribute('data-theme', theme);
+                themeDots.forEach(d => d.classList.toggle('active', d.dataset.setTheme === theme));
+                if (metaThemeColor) metaThemeColor.setAttribute('content', themeBgMap[theme]);
+                try { localStorage.setItem('hatem_theme', theme); } catch (_) {}
+                syncCanvasThemeColor();
+            }
+
+            try {
+                const saved = localStorage.getItem('hatem_theme');
+                if (saved && themeBgMap[saved]) applyTheme(saved);
+            } catch (_) {}
+
+            themeDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    vibrate(10);
+                    applyTheme(dot.dataset.setTheme);
+                    showToast('تم تغيير مظهر الصفحة');
+                });
+            });
+
+            /* ── Typewriter Role Cycler ── */
+            const roles = [
+                'مهندس شبكات ونظم تقنية',
+                'مطور حلول الويب الحديثة',
+                'تطبيقات الإدارة السحابية',
+                'تصميم وإدارة أنظمة الشبكات'
+            ];
+            const roleEl = document.getElementById('typedRole');
+            if (!reducedMotion && roleEl) {
+                let rIdx = 0;
+                let cIdx = roles[0].length;
+                let deleting = false;
+
+                function typeTick() {
+                    const current = roles[rIdx];
+                    if (!deleting) {
+                        cIdx++;
+                        roleEl.textContent = current.slice(0, cIdx);
+                        if (cIdx >= current.length) {
+                            deleting = true;
+                            setTimeout(typeTick, 2400);
+                            return;
+                        }
+                        setTimeout(typeTick, 62);
+                    } else {
+                        cIdx--;
+                        roleEl.textContent = current.slice(0, cIdx);
+                        if (cIdx <= 0) {
+                            deleting = false;
+                            rIdx = (rIdx + 1) % roles.length;
+                            setTimeout(typeTick, 320);
+                            return;
+                        }
+                        setTimeout(typeTick, 34);
+                    }
+                }
+                setTimeout(() => { deleting = true; typeTick(); }, 2800);
+            }
+
+            /* ── 3D Tilt + Cursor Spotlight (Desktop Only) ── */
+            const tiltCard = document.getElementById('tiltCard');
+            const spotlight = document.getElementById('spotlight');
+            if (!isTouch && !reducedMotion && tiltCard) {
+                let rafId = null;
+                let targetRX = 0, targetRY = 0;
+                let currentRX = 0, currentRY = 0;
+
+                function animateTilt() {
+                    currentRX += (targetRX - currentRX) * 0.12;
+                    currentRY += (targetRY - currentRY) * 0.12;
+                    tiltCard.style.transform = `rotateX(${currentRX.toFixed(2)}deg) rotateY(${currentRY.toFixed(2)}deg)`;
+                    if (Math.abs(targetRX - currentRX) > 0.02 || Math.abs(targetRY - currentRY) > 0.02) {
+                        rafId = requestAnimationFrame(animateTilt);
+                    } else {
+                        rafId = null;
+                    }
+                }
+
+                tiltCard.addEventListener('pointermove', (e) => {
+                    const rect = tiltCard.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width;
+                    const py = (e.clientY - rect.top) / rect.height;
+                    targetRY = (px - 0.5) * 8;
+                    targetRX = (0.5 - py) * 7;
+                    spotlight.style.setProperty('--mx', `${px * 100}%`);
+                    spotlight.style.setProperty('--my', `${py * 100}%`);
+                    if (!rafId) rafId = requestAnimationFrame(animateTilt);
+                });
+
+                tiltCard.addEventListener('pointerleave', () => {
+                    targetRX = 0;
+                    targetRY = 0;
+                    if (!rafId) rafId = requestAnimationFrame(animateTilt);
+                });
+            }
+
+            /* ── Copy Handle Buttons ── */
+            document.querySelectorAll('[data-copy]').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    vibrate(14);
+                    const value = btn.getAttribute('data-copy');
+                    const ok = await copyText(value);
+                    if (ok) {
+                        const icon = btn.querySelector('i');
+                        const prev = icon.className;
+                        btn.classList.add('copied');
+                        icon.className = 'fa-solid fa-check';
+                        showToast(`تم النسخ: ${value.length > 26 ? 'الرابط' : value}`);
+                        setTimeout(() => {
+                            btn.classList.remove('copied');
+                            icon.className = prev;
+                        }, 1600);
+                    }
+                });
+            });
+
+            /* ── Smart Deep Link Handler ── */
+            function isMobileDevice() {
+                return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+            }
+
+            window.openSmartApp = function (event, element) {
+                const appUrl = element.getAttribute('data-app');
+                const webUrl = element.getAttribute('data-web') || element.href;
+                if (!isMobileDevice() || !appUrl) return true;
+
+                event.preventDefault();
+                vibrate(12);
+                let appOpened = false;
+
+                const onVisChange = () => {
+                    if (document.hidden) appOpened = true;
+                };
+                document.addEventListener('visibilitychange', onVisChange, { once: true });
+
+                const start = Date.now();
+                window.location.href = appUrl;
+
+                setTimeout(() => {
+                    document.removeEventListener('visibilitychange', onVisChange);
+                    if (!appOpened && !document.hidden && Date.now() - start < 1900) {
+                        window.open(webUrl, '_blank', 'noopener,noreferrer');
+                    }
+                }, 1150);
+
+                return false;
             };
 
-            if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
-            } else {
-                navigator.clipboard.writeText(window.location.href);
-                const btn = document.getElementById('shareBtn');
-                const originalHTML = btn.innerHTML;
-                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>تم نسخ رابط الصفحة!</span>';
-                setTimeout(() => { btn.innerHTML = originalHTML; }, 2000);
-            }
-        }
-    </script>
+            /* ── Expertise Accordion ── */
+            const expertiseCard = document.getElementById('expertiseCard');
+            const expertiseToggle = document.getElementById('expertiseToggle');
+            expertiseToggle.addEventListener('click', () => {
+                vibrate(8);
+                const isOpen = expertiseCard.classList.toggle('open');
+                expertiseToggle.setAttribute('aria-expanded', String(isOpen));
+            });
 
+            /* ── Save vCard (.vcf) Contact ── */
+            document.getElementById('saveVcardBtn').addEventListener('click', () => {
+                vibrate(15);
+                const pageUrl = window.location.href.startsWith('http') ? window.location.href : 'https://t.me/hatemalahlasi';
+                const vcard = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:حاتم الاحلسي',
+                    'N:الاحلسي;حاتم;;;',
+                    'TITLE:مهندس شبكات ونظم تقنية',
+                    'NOTE:تطوير حلول الويب وتطبيقات الإدارة السحابية وأنظمة الشبكات | Telegram: @hatemalahlasi | Instagram: @hatem.ym | TikTok: @hatem.ym',
+                    `URL:${pageUrl}`,
+                    'URL;type=Telegram:https://t.me/hatemalahlasi',
+                    'URL;type=Instagram:https://www.instagram.com/hatem.ym',
+                    'URL;type=TikTok:https://www.tiktok.com/@hatem.ym',
+                    'END:VCARD'
+                ].join('\r\n');
+
+                const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Hatem-Al-Ahlasi.vcf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('تم تحميل بطاقة جهة الاتصال!');
+            });
+
+            /* ── Share Page ── */
+            document.getElementById('shareBtn').addEventListener('click', async () => {
+                vibrate(12);
+                const shareUrl = window.location.href;
+                const shareData = {
+                    title: 'حاتم الاحلسي | مهندس شبكات ونظم تقنية',
+                    text: 'تواصل مع المهندس حاتم الاحلسي عبر حساباته الرسمية:',
+                    url: shareUrl
+                };
+                if (navigator.share) {
+                    try {
+                        await navigator.share(shareData);
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+                const ok = await copyText(shareUrl);
+                showToast(ok ? 'تم نسخ رابط الصفحة للمشاركة!' : 'تعذر نسخ الرابط');
+            });
+
+            /* ── QR Digital Pass Modal ── */
+            const qrModal = document.getElementById('qrModal');
+            const qrCanvas = document.getElementById('qrCanvas');
+            const qrFrame = document.getElementById('qrFrame');
+            let qrRendered = false;
+
+            function getQrTargetUrl() {
+                return window.location.href.startsWith('http')
+                    ? window.location.href
+                    : 'https://t.me/hatemalahlasi';
+            }
+
+            function renderQrCode() {
+                if (qrRendered) return;
+                const url = getQrTargetUrl();
+
+                if (typeof window.qrcode !== 'function') {
+                    qrFrame.innerHTML = '<div class="qr-fallback">اتصل بالإنترنت لتوليد كود QR تلقائياً، أو اضغط "نسخ الرابط" للمشاركة.</div>';
+                    return;
+                }
+
+                try {
+                    const qr = window.qrcode(0, 'M');
+                    qr.addData(url);
+                    qr.make();
+
+                    const count = qr.getModuleCount();
+                    const size = 380;
+                    const quiet = 20;
+                    const cell = (size - quiet * 2) / count;
+                    const ctx = qrCanvas.getContext('2d');
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, size, size);
+
+                    ctx.fillStyle = '#070d19';
+                    for (let r = 0; r < count; r++) {
+                        for (let c = 0; c < count; c++) {
+                            if (qr.isDark(r, c)) {
+                                const x = quiet + c * cell;
+                                const y = quiet + r * cell;
+                                const radius = cell * 0.28;
+                                ctx.beginPath();
+                                ctx.roundRect(x, y, cell + 0.35, cell + 0.35, radius);
+                                ctx.fill();
+                            }
+                        }
+                    }
+                    qrRendered = true;
+                } catch (_) {
+                    qrFrame.innerHTML = '<div class="qr-fallback">تعذر توليد الكود حالياً، يمكنك نسخ الرابط مباشرة.</div>';
+                }
+            }
+
+            function openQrModal() {
+                vibrate(12);
+                renderQrCode();
+                qrModal.classList.add('open');
+                qrModal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeQrModal() {
+                qrModal.classList.remove('open');
+                qrModal.setAttribute('aria-hidden', 'true');
+            }
+
+            document.getElementById('openQrBtn').addEventListener('click', openQrModal);
+            document.getElementById('avatarBtn').addEventListener('click', openQrModal);
+            document.getElementById('avatarBtn').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQrModal(); }
+            });
+            document.getElementById('closeQrBtn').addEventListener('click', closeQrModal);
+            qrModal.addEventListener('click', (e) => {
+                if (e.target === qrModal) closeQrModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQrModal();
+            });
+
+            document.getElementById('copyUrlBtn').addEventListener('click', async () => {
+                vibrate(12);
+                const ok = await copyText(getQrTargetUrl());
+                showToast(ok ? 'تم نسخ رابط الصفحة!' : 'تعذر النسخ');
+            });
+
+            document.getElementById('downloadQrBtn').addEventListener('click', () => {
+                vibrate(14);
+                const c = document.getElementById('qrCanvas');
+                if (!c || !qrRendered) {
+                    showToast('الكود غير جاهز للحفظ حالياً');
+                    return;
+                }
+                const out = document.createElement('canvas');
+                out.width = 520;
+                out.height = 640;
+                const ctx = out.getContext('2d');
+
+                // Premium dark pass background matching active theme
+                const rootStyle = getComputedStyle(document.documentElement);
+                const activeAccent = rootStyle.getPropertyValue('--accent').trim() || '#38bdf8';
+                const activeBg = rootStyle.getPropertyValue('--bg-base').trim() || '#040812';
+                const grad = ctx.createLinearGradient(0, 0, 520, 640);
+                grad.addColorStop(0, '#101d34');
+                grad.addColorStop(1, activeBg);
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(0, 0, 520, 640, 40);
+                ctx.fill();
+
+                ctx.strokeStyle = activeAccent;
+                ctx.globalAlpha = 0.55;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 34px Cairo, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('حاتم الاحلسي', 260, 74);
+
+                ctx.fillStyle = activeAccent;
+                ctx.font = '600 18px Cairo, Arial, sans-serif';
+                ctx.fillText('مهندس شبكات ونظم تقنية', 260, 110);
+
+                // White QR frame
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(70, 145, 380, 380, 28);
+                ctx.fill();
+                ctx.drawImage(c, 70, 145, 380, 380);
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '500 16px Cairo, Arial, sans-serif';
+                ctx.fillText('امسح الكود للتواصل عبر الحسابات الرسمية', 260, 578);
+
+                const link = document.createElement('a');
+                link.download = 'Hatem-QR-Pass.png';
+                link.href = out.toDataURL('image/png');
+                link.click();
+                showToast('تم حفظ بطاقة QR بنجاح!');
+            });
+
+            /* ── Live Interactive Network Topology Canvas ── */
+            const canvas = document.getElementById('networkCanvas');
+            const ctx = canvas.getContext('2d');
+            let W = 0, H = 0, dpr = 1;
+            let nodeRgb = '56, 189, 248';
+            let nodes = [];
+            let packets = [];
+            const pointer = { x: -9999, y: -9999, active: false };
+
+            function syncCanvasThemeColor() {
+                const val = getComputedStyle(document.documentElement).getPropertyValue('--node-color').trim();
+                if (val) nodeRgb = val;
+            }
+            syncCanvasThemeColor();
+
+            function resizeCanvas() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = window.innerWidth;
+                H = window.innerHeight;
+                canvas.width = Math.floor(W * dpr);
+                canvas.height = Math.floor(H * dpr);
+                canvas.style.width = `${W}px`;
+                canvas.style.height = `${H}px`;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const targetCount = Math.max(22, Math.min(54, Math.floor((W * H) / 24000)));
+                nodes = Array.from({ length: targetCount }, () => ({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    vx: (Math.random() - 0.5) * 0.42,
+                    vy: (Math.random() - 0.5) * 0.42,
+                    r: Math.random() * 1.9 + 1.1,
+                    hub: Math.random() < 0.16
+                }));
+                packets = [];
+            }
+
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+            window.addEventListener('pointermove', (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                pointer.active = true;
+            }, { passive: true });
+            window.addEventListener('pointerleave', () => { pointer.active = false; });
+
+            resizeCanvas();
+
+            const maxDist = 145;
+            function drawFrame() {
+                ctx.clearRect(0, 0, W, H);
+
+                // Move nodes
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    if (!reducedMotion) {
+                        n.x += n.vx;
+                        n.y += n.vy;
+                        if (n.x < 0 || n.x > W) n.vx *= -1;
+                        if (n.y < 0 || n.y > H) n.vy *= -1;
+                    }
+                }
+
+                // Draw connections
+                for (let i = 0; i < nodes.length; i++) {
+                    const a = nodes[i];
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const b = nodes[j];
+                        const dx = a.x - b.x;
+                        const dy = a.y - b.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < maxDist) {
+                            const alpha = (1 - dist / maxDist) * 0.24;
+                            ctx.strokeStyle = `rgba(${nodeRgb}, ${alpha.toFixed(3)})`;
+                            ctx.lineWidth = 0.85;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+
+                            // Occasionally spawn glowing data packet
+                            if (!reducedMotion && packets.length < 10 && Math.random() < 0.00055) {
+                                packets.push({ a, b, t: 0, speed: 0.012 + Math.random() * 0.012 });
+                            }
+                        }
+                    }
+
+                    // Pointer magnetic edge
+                    if (pointer.active) {
+                        const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+                        if (pd < 165) {
+                            const alpha = (1 - pd / 165) * 0.42;
+                            ctx.strokeStyle = `rgba(${nodeRgb}, ${alpha.toFixed(3)})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(pointer.x, pointer.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw travelling data packets
+                for (let i = packets.length - 1; i >= 0; i--) {
+                    const p = packets[i];
+                    p.t += p.speed;
+                    if (p.t >= 1) {
+                        packets.splice(i, 1);
+                        continue;
+                    }
+                    const px = p.a.x + (p.b.x - p.a.x) * p.t;
+                    const py = p.a.y + (p.b.y - p.a.y) * p.t;
+                    ctx.fillStyle = `rgba(${nodeRgb}, 0.95)`;
+                    ctx.shadowColor = `rgba(${nodeRgb}, 0.9)`;
+                    ctx.shadowBlur = 10;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                }
+
+                // Draw nodes
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    ctx.fillStyle = n.hub
+                        ? `rgba(${nodeRgb}, 0.85)`
+                        : `rgba(${nodeRgb}, 0.48)`;
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.hub ? n.r + 0.9 : n.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (n.hub) {
+                        ctx.strokeStyle = `rgba(${nodeRgb}, 0.22)`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.r + 5, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+                }
+
+                if (!reducedMotion) requestAnimationFrame(drawFrame);
+            }
+
+            drawFrame();
+        })();
+    </script>
 </body>
 </html>
