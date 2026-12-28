@@ -691,11 +691,15 @@
         .social-row {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 11px 12px;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
             border-radius: 18px;
             background: var(--bg-tile);
             border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
             position: relative;
             overflow: hidden;
             transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
@@ -729,15 +733,16 @@
             box-shadow: 0 14px 30px -14px var(--brand-glow, rgba(var(--accent-rgb), 0.55));
         }
 
-        .social-main-link {
+        .social-row:active {
+            transform: scale(0.985);
+        }
+
+        .social-main-content {
             flex: 1;
             min-width: 0;
             display: flex;
             align-items: center;
             gap: 12px;
-            color: var(--text-primary);
-            text-decoration: none;
-            cursor: pointer;
         }
 
         .platform-icon {
@@ -801,53 +806,25 @@
             text-overflow: ellipsis;
         }
 
-        .social-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .mini-icon-btn {
+        .go-arrow {
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background: rgba(255, 255, 255, 0.04);
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12.5px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .mini-icon-btn:hover {
-            background: rgba(var(--accent-rgb), 0.14);
-            border-color: rgba(var(--accent-rgb), 0.35);
-            color: #fff;
-            transform: scale(1.06);
-        }
-
-        .mini-icon-btn.copied {
-            background: rgba(var(--online-rgb), 0.2);
-            border-color: rgba(var(--online-rgb), 0.5);
-            color: #6ee7b7;
-        }
-
-        .go-arrow {
-            width: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.06);
             color: var(--text-muted);
             font-size: 12px;
-            transition: transform 0.24s ease, color 0.24s ease;
+            transition: transform 0.24s ease, color 0.24s ease, background 0.24s ease, border-color 0.24s ease;
         }
 
         .social-row:hover .go-arrow {
             transform: translateX(-4px);
+            background: var(--brand-bg);
+            border-color: var(--brand-color, rgba(255, 255, 255, 0.2));
             color: var(--brand-color, #fff);
         }
 
@@ -1376,12 +1353,13 @@
                     <!-- Social Links List -->
                     <nav class="social-list" aria-label="روابط التواصل الاجتماعي">
                         <!-- تليجرام -->
-                        <div class="social-row brand-telegram reveal" style="--d: 400ms;">
-                            <a href="https://t.me/hatemalahlasi"
-                               data-app="tg://resolve?domain=hatemalahlasi"
-                               data-web="https://t.me/hatemalahlasi"
-                               onclick="return openSmartApp(event, this)"
-                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                        <a href="https://t.me/hatemalahlasi"
+                           data-app="tg://resolve?domain=hatemalahlasi"
+                           data-web="https://t.me/hatemalahlasi"
+                           onclick="return openSmartApp(event, this)"
+                           target="_blank" rel="noopener noreferrer"
+                           class="social-row brand-telegram reveal" style="--d: 400ms;">
+                            <div class="social-main-content">
                                 <div class="platform-icon"><i class="fa-brands fa-telegram"></i></div>
                                 <div class="platform-meta">
                                     <div class="platform-title-row">
@@ -1390,22 +1368,18 @@
                                     </div>
                                     <span class="platform-handle">@hatemalahlasi</span>
                                 </div>
-                            </a>
-                            <div class="social-actions">
-                                <button class="mini-icon-btn" type="button" data-copy="@hatemalahlasi" title="نسخ المعرّف" aria-label="نسخ معرف تليجرام">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
                             </div>
-                        </div>
+                            <span class="go-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+                        </a>
 
                         <!-- انستقرام -->
-                        <div class="social-row brand-instagram reveal" style="--d: 450ms;">
-                            <a href="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
-                               data-app="instagram://user?username=hatem.ym"
-                               data-web="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
-                               onclick="return openSmartApp(event, this)"
-                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                        <a href="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
+                           data-app="instagram://user?username=hatem.ym"
+                           data-web="https://www.instagram.com/hatem.ym?srtk=MTlnbWpmd3AwNW12Mg%3D%3D&utm_source=qr"
+                           onclick="return openSmartApp(event, this)"
+                           target="_blank" rel="noopener noreferrer"
+                           class="social-row brand-instagram reveal" style="--d: 450ms;">
+                            <div class="social-main-content">
                                 <div class="platform-icon"><i class="fa-brands fa-instagram"></i></div>
                                 <div class="platform-meta">
                                     <div class="platform-title-row">
@@ -1413,41 +1387,33 @@
                                     </div>
                                     <span class="platform-handle">@hatem.ym</span>
                                 </div>
-                            </a>
-                            <div class="social-actions">
-                                <button class="mini-icon-btn" type="button" data-copy="@hatem.ym" title="نسخ المعرّف" aria-label="نسخ معرف انستقرام">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
                             </div>
-                        </div>
+                            <span class="go-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+                        </a>
 
                         <!-- فيسبوك -->
-                        <div class="social-row brand-facebook reveal" style="--d: 500ms;">
-                            <a href="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
-                               data-web="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
-                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                        <a href="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
+                           data-web="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr"
+                           target="_blank" rel="noopener noreferrer"
+                           class="social-row brand-facebook reveal" style="--d: 500ms;">
+                            <div class="social-main-content">
                                 <div class="platform-icon"><i class="fa-brands fa-facebook-f"></i></div>
                                 <div class="platform-meta">
                                     <div class="platform-title-row">
                                         <span class="platform-title">فيسبوك</span>
                                     </div>
-                                    <span class="platform-handle">حاتم الاحلسي</span>
+                                    <span class="platform-handle" style="direction: rtl;">حاتم الاحلسي</span>
                                 </div>
-                            </a>
-                            <div class="social-actions">
-                                <button class="mini-icon-btn" type="button" data-copy="https://www.facebook.com/share/1GwQNm6TV1/?mibextid=wwXIfr" title="نسخ الرابط" aria-label="نسخ رابط فيسبوك">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
                             </div>
-                        </div>
+                            <span class="go-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+                        </a>
 
                         <!-- تيك توك -->
-                        <div class="social-row brand-tiktok reveal" style="--d: 550ms;">
-                            <a href="https://www.tiktok.com/@hatem.ym"
-                               data-web="https://www.tiktok.com/@hatem.ym"
-                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                        <a href="https://www.tiktok.com/@hatem.ym"
+                           data-web="https://www.tiktok.com/@hatem.ym"
+                           target="_blank" rel="noopener noreferrer"
+                           class="social-row brand-tiktok reveal" style="--d: 550ms;">
+                            <div class="social-main-content">
                                 <div class="platform-icon"><i class="fa-brands fa-tiktok"></i></div>
                                 <div class="platform-meta">
                                     <div class="platform-title-row">
@@ -1455,35 +1421,26 @@
                                     </div>
                                     <span class="platform-handle">@hatem.ym</span>
                                 </div>
-                            </a>
-                            <div class="social-actions">
-                                <button class="mini-icon-btn" type="button" data-copy="@hatem.ym" title="نسخ المعرّف" aria-label="نسخ معرف تيك توك">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
                             </div>
-                        </div>
+                            <span class="go-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+                        </a>
 
                         <!-- سناب شات -->
-                        <div class="social-row brand-snapchat reveal" style="--d: 600ms;">
-                            <a href="https://snapchat.com/t/EagwKRp9"
-                               data-web="https://snapchat.com/t/EagwKRp9"
-                               target="_blank" rel="noopener noreferrer" class="social-main-link">
+                        <a href="https://snapchat.com/t/EagwKRp9"
+                           data-web="https://snapchat.com/t/EagwKRp9"
+                           target="_blank" rel="noopener noreferrer"
+                           class="social-row brand-snapchat reveal" style="--d: 600ms;">
+                            <div class="social-main-content">
                                 <div class="platform-icon"><i class="fa-brands fa-snapchat"></i></div>
                                 <div class="platform-meta">
                                     <div class="platform-title-row">
                                         <span class="platform-title">سناب شات</span>
                                     </div>
-                                    <span class="platform-handle">إضافة سريعة</span>
+                                    <span class="platform-handle" style="direction: rtl;">إضافة سريعة</span>
                                 </div>
-                            </a>
-                            <div class="social-actions">
-                                <button class="mini-icon-btn" type="button" data-copy="https://snapchat.com/t/EagwKRp9" title="نسخ الرابط" aria-label="نسخ رابط سناب شات">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
-                                <span class="go-arrow"><i class="fa-solid fa-chevron-left"></i></span>
                             </div>
-                        </div>
+                            <span class="go-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+                        </a>
                     </nav>
 
                     <!-- Expandable Specializations Bento Accordion -->
@@ -1733,27 +1690,6 @@
                     if (!rafId) rafId = requestAnimationFrame(animateTilt);
                 });
             }
-
-            /* ── Copy Handle Buttons ── */
-            document.querySelectorAll('[data-copy]').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    e.stopPropagation();
-                    vibrate(14);
-                    const value = btn.getAttribute('data-copy');
-                    const ok = await copyText(value);
-                    if (ok) {
-                        const icon = btn.querySelector('i');
-                        const prev = icon.className;
-                        btn.classList.add('copied');
-                        icon.className = 'fa-solid fa-check';
-                        showToast(`تم النسخ: ${value.length > 26 ? 'الرابط' : value}`);
-                        setTimeout(() => {
-                            btn.classList.remove('copied');
-                            icon.className = prev;
-                        }, 1600);
-                    }
-                });
-            });
 
             /* ── Smart Deep Link Handler ── */
             function isMobileDevice() {
